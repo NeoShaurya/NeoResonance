@@ -43,6 +43,7 @@ export interface WidgetConfig {
   locked: boolean;
   show_aura: boolean;
   show_lyrics: boolean;
+  autostart?: boolean;
 }
 
 export interface AuraPalette {

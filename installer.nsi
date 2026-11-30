@@ -1,6 +1,6 @@
 Unicode true
 Name "NeoResonance"
-OutFile "C:\Users\shaur\NeoResonance\NeoResonance-Setup-v0.1.6.exe"
+OutFile "C:\Users\shaur\NeoResonance\NeoResonance-Setup-v0.1.7.exe"
 InstallDir "$LOCALAPPDATA\Programs\NeoResonance"
 RequestExecutionLevel user
 
@@ -30,6 +30,9 @@ Section "Install"
     CreateDirectory "$SMPROGRAMS\NeoResonance"
     CreateShortCut "$SMPROGRAMS\NeoResonance\NeoResonance.lnk" "$INSTDIR\NeoResonance.exe"
     CreateShortCut "$SMPROGRAMS\NeoResonance\Uninstall.lnk" "$INSTDIR\uninstall.exe"
+
+    ; Enable auto-start on Windows startup by default
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "NeoResonance" '"$INSTDIR\NeoResonance.exe"'
     
     WriteUninstaller "$INSTDIR\uninstall.exe"
 SectionEnd
@@ -38,6 +41,10 @@ Section "Uninstall"
     ExecWait '"$SYSDIR\cmd.exe" /c taskkill /f /t /im NeoResonance.exe'
     ExecWait '"$SYSDIR\cmd.exe" /c taskkill /f /t /im neo-resonance.exe'
     Sleep 1000
+
+    ; Clean up auto-start
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "NeoResonance"
+    Delete "$SMSTARTUP\NeoResonance.lnk"
 
     Delete "$DESKTOP\NeoResonance.lnk"
     Delete "$SMPROGRAMS\NeoResonance\NeoResonance.lnk"

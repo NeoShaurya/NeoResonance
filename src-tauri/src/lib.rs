@@ -1,4 +1,5 @@
 pub mod audio;
+pub mod autostart;
 pub mod config;
 pub mod lyrics;
 pub mod smtc;
@@ -59,6 +60,12 @@ pub fn run() {
                 log("System tray setup done");
             }
 
+            // Ensure auto-start from default if enabled in config
+            if initial_config.autostart && !autostart::is_autostart_enabled() {
+                log("Enabling autostart by default");
+                let _ = autostart::set_autostart(true);
+            }
+
             log("Setup complete, returning Ok(())");
             Ok(())
         })
@@ -88,6 +95,8 @@ pub fn run() {
             config::toggle_widget_locked,
             config::toggle_widget_aura,
             config::toggle_widget_lyrics,
+            config::toggle_widget_autostart,
+            config::get_autostart_status,
             window::start_window_drag,
             window::reset_widget_position,
             smtc::get_smtc_state,

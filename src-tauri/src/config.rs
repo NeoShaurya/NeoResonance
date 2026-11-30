@@ -4,6 +4,10 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager};
 
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WidgetConfig {
     pub x: Option<i32>,
@@ -11,6 +15,8 @@ pub struct WidgetConfig {
     pub locked: bool,
     pub show_aura: bool,
     pub show_lyrics: bool,
+    #[serde(default = "default_true")]
+    pub autostart: bool,
 }
 
 impl Default for WidgetConfig {
@@ -21,6 +27,7 @@ impl Default for WidgetConfig {
             locked: true,
             show_aura: true,
             show_lyrics: true,
+            autostart: true,
         }
     }
 }
@@ -124,4 +131,22 @@ pub fn toggle_widget_lyrics(
     save_config_to_disk(&app, &cfg);
     let _ = app.emit("config_changed", cfg.clone());
     Ok(cfg.show_lyrics)
+}
+
+#[tauri::command]
+pub fn toggle_widget_autostart(
+    app: AppHandle,
+    state: tauri::State<'_, ConfigState>,
+) -> Result<bool, String> {
+    let mut cfg = state.0.lock().unwrap();
+    cfg.autostart = !cfg.autostart;
+    let _ = crate::autostart::set_autostart(cfg.autostart);
+    save_config_to_disk(&app, &cfg);
+    let _ = app.emit("config_changed", cfg.clone());
+    Ok(cfg.autostart)
+}
+
+#[tauri::command]
+pub fn get_autostart_status() -> bool {
+    crate::autostart::is_autostart_enabled()
 }

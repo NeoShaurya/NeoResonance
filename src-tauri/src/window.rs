@@ -65,6 +65,7 @@ pub fn setup_system_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Erro
     let reset_pos_item = MenuItemBuilder::with_id("reset_pos", "Reset Position (Center)").build(app)?;
     let aura_item = MenuItemBuilder::with_id("toggle_aura", "Toggle Aura / Wave").build(app)?;
     let lyrics_item = MenuItemBuilder::with_id("toggle_lyrics", "Toggle Synced Lyrics").build(app)?;
+    let autostart_item = MenuItemBuilder::with_id("toggle_autostart", "Toggle Start with Windows").build(app)?;
     let quit_item = MenuItemBuilder::with_id("quit", "Quit").build(app)?;
 
     let menu = MenuBuilder::new(app)
@@ -73,6 +74,7 @@ pub fn setup_system_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Erro
         .separator()
         .item(&aura_item)
         .item(&lyrics_item)
+        .item(&autostart_item)
         .separator()
         .item(&quit_item)
         .build()?;
@@ -127,6 +129,14 @@ pub fn setup_system_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Erro
                     let state = app.state::<ConfigState>();
                     let mut cfg = state.0.lock().unwrap();
                     cfg.show_lyrics = !cfg.show_lyrics;
+                    save_config_to_disk(app, &cfg);
+                    let _ = app.emit("config_changed", cfg.clone());
+                }
+                "toggle_autostart" => {
+                    let state = app.state::<ConfigState>();
+                    let mut cfg = state.0.lock().unwrap();
+                    cfg.autostart = !cfg.autostart;
+                    let _ = crate::autostart::set_autostart(cfg.autostart);
                     save_config_to_disk(app, &cfg);
                     let _ = app.emit("config_changed", cfg.clone());
                 }

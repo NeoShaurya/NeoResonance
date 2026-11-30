@@ -9,6 +9,7 @@ const INITIAL_CONFIG: WidgetConfig = {
   locked: true,
   show_aura: true,
   show_lyrics: true,
+  autostart: true,
 };
 
 export function useConfig() {
@@ -57,6 +58,15 @@ export function useConfig() {
     }
   }, []);
 
+  const toggleAutostart = useCallback(async () => {
+    try {
+      const newAutostart = await invoke<boolean>("toggle_widget_autostart");
+      setConfig((prev) => ({ ...prev, autostart: newAutostart }));
+    } catch (e) {
+      console.warn("toggle_widget_autostart failed:", e);
+    }
+  }, []);
+
   const savePosition = useCallback(async (x: number, y: number) => {
     try {
       await invoke("save_widget_position", { x: Math.floor(x), y: Math.floor(y) });
@@ -71,6 +81,7 @@ export function useConfig() {
     toggleLock,
     toggleAura,
     toggleLyrics,
+    toggleAutostart,
     savePosition,
   };
 }
