@@ -13,6 +13,11 @@ export const StringBaselineWave: React.FC<StringBaselineWaveProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const currentPointsRef = useRef<number[]>(new Array(32).fill(0));
+  const waveformRef = useRef<number[]>(waveform);
+  const isSilentRef = useRef<boolean>(isSilent);
+
+  waveformRef.current = waveform;
+  isSilentRef.current = isSilent;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -30,7 +35,7 @@ export const StringBaselineWave: React.FC<StringBaselineWaveProps> = ({
 
       ctx.clearRect(0, 0, width, height);
 
-      const target = isSilent ? new Array(32).fill(0) : waveform;
+      const target = isSilentRef.current ? new Array(32).fill(0) : waveformRef.current;
       const current = currentPointsRef.current;
 
       // Spring physics smoothing between current and target wave points
@@ -95,7 +100,7 @@ export const StringBaselineWave: React.FC<StringBaselineWaveProps> = ({
     return () => {
       cancelAnimationFrame(animId);
     };
-  }, [waveform, isSilent, visible]);
+  }, [visible]);
 
   if (!visible) return null;
 

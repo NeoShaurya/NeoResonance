@@ -2,7 +2,7 @@
 
 A lightweight, native-feeling Windows 11 desktop music widget ("Glass Ribbon") built with **Tauri v2 (Rust backend)** and **React + TypeScript + Tailwind CSS (frontend)**.
 
-![NeoResonance Design Reference](file:///C:/Users/shaur/.gemini/antigravity/brain/fab6740a-d571-46ea-8d9e-a8b4bcebe604/.user_uploaded/media_1795254422105_6af594dd.png)
+![NeoResonance Preview](assets/preview.jpg)
 
 NeoResonance sits directly on the Windows 11 desktop wallpaper layer, controls playing media via Windows SMTC, drives an audio-reactive ambient "Aura" backplate + 1px physics-based Bezier "String" wave via WASAPI loopback capture, and renders Apple Music-style synced lyrics with sub-word karaoke illumination.
 

@@ -55,7 +55,7 @@ export const AuraBackplate: React.FC<AuraBackplateProps> = ({
       />
 
       {/* Deep Dark Base Tint for Crisp Text Legibility */}
-      <div className="absolute inset-0 bg-[#0d0e17]/45 backdrop-blur-[30px]" />
+      <div className="absolute inset-0 bg-[#0d0e17]/45" />
     </div>
   );
 };
